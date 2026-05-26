@@ -1,0 +1,12 @@
+flask
+fastapi
+uvicorn
+python-multipart
+joblib
+scikit-learn
+xgboost
+torch
+torchvision
+pillow
+google-generativeai
+python-dotenv

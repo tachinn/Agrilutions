@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrilutions | AI Assistant</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+    <header class="navbar">
+        <div class="logo">
+            agri<span class="text-green">lutions</span>
+        </div>
+
+        <nav class="nav-links dashboard-nav">
+            <div class="nav-center">
+                <a href="/farm" class="nav-link">My Farm</a>
+                <a href="/assistant" class="nav-link active">Ask AI</a>
+                <a href="/solutions" class="nav-link">Solutions</a>
+            </div>
+            <button id="logout-btn" class="btn-logout">Logout</button>
+        </nav>
+    </header>
+
+    <main class="content-area assistant-content-area">
+        <section class="assistant-chat-shell">
+            <div class="assistant-thread" id="assistant-thread" aria-live="polite">
+                <div class="assistant-empty-state" id="assistant-empty-state">
+                    <h1>Ask anything about your farm!</h1>
+                </div>
+            </div>
+
+            <form class="assistant-composer" id="assistant-composer">
+                <div class="assistant-attachment-preview" id="assistant-attachment-preview"></div>
+                <div class="assistant-composer-row">
+                    <button type="button" class="assistant-icon-btn" id="assistant-image-btn" aria-label="Upload image">
+                        <i class="fa-solid fa-image"></i>
+                    </button>
+                    <input id="assistant-image-input" type="file" accept="image/*" multiple>
+                    <textarea id="assistant-message-input" rows="1" placeholder="Message Ask AI"></textarea>
+                    <button type="submit" class="assistant-send-btn" id="assistant-send-btn" aria-label="Send message">
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>

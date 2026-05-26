@@ -1,0 +1,77 @@
+{
+    "schema": "agrilutions_user_farm_context_v1",
+    "updated_at": "2026-05-26T12:47:42.388413+00:00",
+    "farm": {
+        "location": {
+            "country": "India",
+            "state": "",
+            "district": "",
+            "taluka": "",
+            "city": "",
+            "address": "",
+            "center": {},
+            "full_address": "India"
+        },
+        "area": {
+            "square_meters": "",
+            "hectares": "",
+            "acres": ""
+        },
+        "crops": [],
+        "crop_details": [],
+        "resources": {
+            "machines": [],
+            "fertilizers": []
+        },
+        "others": {
+            "problems": [],
+            "notes": ""
+        },
+        "boundary_geojson": {}
+    },
+    "satellite": {
+        "maps": [
+            {
+                "type": "ndmi",
+                "index": "NDMI",
+                "image_file": "satellite_processing/images/ndmi_map.jpg",
+                "date_window": {},
+                "ai_thought": "",
+                "updated_at": ""
+            },
+            {
+                "type": "ndvi",
+                "index": "NDVI",
+                "image_file": "satellite_processing/images/ndvi_map.jpg",
+                "date_window": {},
+                "ai_thought": "",
+                "updated_at": ""
+            },
+            {
+                "type": "ndre",
+                "index": "NDRE",
+                "image_file": "satellite_processing/images/ndre_map.jpg",
+                "date_window": {},
+                "ai_thought": "",
+                "updated_at": ""
+            },
+            {
+                "type": "msavi2",
+                "index": "MSAVI2",
+                "image_file": "satellite_processing/images/msavi2_map.jpg",
+                "date_window": {},
+                "ai_thought": "",
+                "updated_at": ""
+            },
+            {
+                "type": "ndti",
+                "index": "NDTI",
+                "image_file": "satellite_processing/images/ndti_map.jpg",
+                "date_window": {},
+                "ai_thought": "",
+                "updated_at": ""
+            }
+        ],
+        "ai_thoughts": {}
+    }
+}

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrilutions | My Farm</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body class="dashboard-body">
+    <header class="navbar">
+        <div class="logo">
+            agri<span class="text-green">lutions</span>
+        </div>
+
+        <nav class="nav-links dashboard-nav">
+            <div class="nav-center">
+                <a href="/farm" class="nav-link active">My Farm</a>
+                <a href="/assistant" class="nav-link">Ask AI</a>
+                <a href="/solutions" class="nav-link">Solutions</a>
+            </div>
+
+            <button id="logout-btn" class="btn-logout">
+                Logout
+            </button>
+        </nav>
+    </header>
+
+    <main class="content-area farm-content-area">
+        <section class="farm-dashboard-flow">
+            <section class="farm-intro">
+                <h1>Your Farm Intelligence Dashboard</h1>
+                <p>View your saved farm profile, mapped boundary, satellite layers, and AI thoughts in one place so every field update stays connected to the data you captured during onboarding.</p>
+            </section>
+            <div class="farm-section-divider farm-intro-divider" aria-hidden="true"></div>
+
+            <section class="farm-summary-grid" aria-label="Farm summary">
+                <div class="farm-summary-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span id="farm-summary-location">--</span>
+                </div>
+                <div class="farm-summary-item">
+                    <i class="fa-solid fa-seedling"></i>
+                    <span id="farm-summary-crops">--</span>
+                </div>
+                <div class="farm-summary-item">
+                    <i class="fa-solid fa-tractor"></i>
+                    <span id="farm-summary-machines">--</span>
+                </div>
+                <div class="farm-summary-item">
+                    <i class="fa-solid fa-ruler-combined"></i>
+                    <span id="farm-summary-size">--</span>
+                </div>
+                <div class="farm-summary-item">
+                    <i class="fa-solid fa-flask"></i>
+                    <span id="farm-summary-fertilizers">--</span>
+                </div>
+                <div class="farm-summary-item">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="farm-summary-problems">--</span>
+                </div>
+            </section>
+            <section class="farm-map-insight-box farm-information-map-box">
+                <div class="farm-map-column">
+                    <div id="dashboard-map" aria-label="Farm map preview"></div>
+                    <button type="button" class="map-recenter-btn" id="farm-map-recenter">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <span>Recenter</span>
+                    </button>
+                </div>
+            </section>
+            <div class="farm-section-divider" aria-hidden="true"></div>
+
+            <div class="farm-section-toolbar">
+                <div class="mapping-title-wrap">
+                    <h2 class="farm-box-heading">Moisture Mapping</h2>
+                    <button type="button" class="mapping-help-btn" aria-label="Mapping help">
+                        <i class="fa-solid fa-question"></i>
+                    </button>
+                </div>
+                <div class="farm-box-actions">
+                    <button type="button" class="moisture-refresh-btn" data-map-refresh="ndmi">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Refresh</span>
+                    </button>
+                    <button type="button" class="moisture-action-outline-btn">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Options</span>
+                    </button>
+                </div>
+            </div>
+            <section class="farm-map-insight-box satellite-analysis-box">
+                <div class="farm-map-column satellite-image-column" data-map-column="ndmi">
+                    <img src="/analysis-image/ndmi" alt="NDMI moisture mapping of the farm" class="satellite-analysis-image" data-map-image="ndmi">
+                    <div class="moisture-loading" aria-hidden="true"><span></span></div>
+                </div>
+                <aside class="farm-map-side" aria-label="NDMI moisture insights">
+                    <div class="farm-map-panel farm-legend-panel">
+                        <div class="moisture-legend">
+                            <div class="moisture-legend-row"><span class="index-color ndmi-1"></span><span>No Plantation / Bare Soil</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndmi-2"></span><span>Immediate Watering Needed</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndmi-3"></span><span>Needs Watering / Transition</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndmi-4"></span><span>Adequate Moisture</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndmi-5"></span><span>Well Watered / Healthy Canopy</span></div>
+                        </div>
+                    </div>
+                    <div class="farm-map-panel farm-ai-panel">
+                        <h3>AI Thoughts</h3>
+                        <p data-ai-thought="ndmi">NDMI highlights water content variation across the farm. Use it to find drier patches, compare irrigation impact, and monitor moisture recovery after rainfall.</p>
+                    </div>
+                </aside>
+            </section>
+            <p class="moisture-about-text">About: Moisture Mapping uses NDMI to compare water content across your mapped farm, separating dry stress zones from better-watered crop areas.</p>
+            <div class="farm-section-divider" aria-hidden="true"></div>
+
+            <div class="farm-section-toolbar">
+                <div class="mapping-title-wrap">
+                    <h2 class="farm-box-heading">Crop Health Mapping</h2>
+                    <button type="button" class="mapping-help-btn" aria-label="Mapping help">
+                        <i class="fa-solid fa-question"></i>
+                    </button>
+                </div>
+                <div class="farm-box-actions">
+                    <button type="button" class="moisture-refresh-btn" data-map-refresh="ndvi">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Refresh</span>
+                    </button>
+                    <button type="button" class="moisture-action-outline-btn">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Options</span>
+                    </button>
+                </div>
+            </div>
+            <section class="farm-map-insight-box satellite-analysis-box">
+                <div class="farm-map-column satellite-image-column" data-map-column="ndvi">
+                    <img src="/analysis-image/ndvi" alt="NDVI crop health mapping of the farm" class="satellite-analysis-image" data-map-image="ndvi">
+                    <div class="moisture-loading" aria-hidden="true"><span></span></div>
+                </div>
+                <aside class="farm-map-side" aria-label="NDVI crop health insights">
+                    <div class="farm-map-panel farm-legend-panel">
+                        <div class="moisture-legend">
+                            <div class="moisture-legend-row"><span class="index-color ndvi-1"></span><span>Bare Soil / Dead Crop</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndvi-2"></span><span>Sparse / Stressed Canopy</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndvi-3"></span><span>Moderate / Growing Canopy</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndvi-4"></span><span>Healthy / Dense Canopy</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndvi-5"></span><span>Peak Vigor / Very Dense</span></div>
+                        </div>
+                    </div>
+                    <div class="farm-map-panel farm-ai-panel">
+                        <h3>AI Thoughts</h3>
+                        <p data-ai-thought="ndvi">NDVI shows crop vigor and canopy strength. Brown and yellow areas can indicate bare soil, stress, or weak growth, while darker greens indicate dense healthy vegetation.</p>
+                    </div>
+                </aside>
+            </section>
+            <p class="moisture-about-text">About: Crop Health Mapping uses NDVI to compare vegetation vigor, helping spot weak crop zones, stressed canopy, and dense healthy growth.</p>
+            <div class="farm-section-divider" aria-hidden="true"></div>
+
+            <div class="farm-section-toolbar">
+                <div class="mapping-title-wrap">
+                    <h2 class="farm-box-heading">Nutrient Mapping</h2>
+                    <button type="button" class="mapping-help-btn" aria-label="Mapping help">
+                        <i class="fa-solid fa-question"></i>
+                    </button>
+                </div>
+                <div class="farm-box-actions">
+                    <button type="button" class="moisture-refresh-btn" data-map-refresh="ndre">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Refresh</span>
+                    </button>
+                    <button type="button" class="moisture-action-outline-btn">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Options</span>
+                    </button>
+                </div>
+            </div>
+            <section class="farm-map-insight-box satellite-analysis-box">
+                <div class="farm-map-column satellite-image-column" data-map-column="ndre">
+                    <img src="/analysis-image/ndre" alt="NDRE nutrient mapping of the farm" class="satellite-analysis-image" data-map-image="ndre">
+                    <div class="moisture-loading" aria-hidden="true"><span></span></div>
+                </div>
+                <aside class="farm-map-side" aria-label="NDRE nutrient insights">
+                    <div class="farm-map-panel farm-legend-panel">
+                        <div class="moisture-legend">
+                            <div class="moisture-legend-row"><span class="index-color ndre-1"></span><span>Severe Nutrient Deficiency</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndre-2"></span><span>Low Nitrogen / Stress</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndre-3"></span><span>Average / Baseline Nutrients</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndre-4"></span><span>Good Chlorophyll Levels</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndre-5"></span><span>Optimal Nitrogen / High Vigor</span></div>
+                        </div>
+                    </div>
+                    <div class="farm-map-panel farm-ai-panel">
+                        <h3>AI Thoughts</h3>
+                        <p data-ai-thought="ndre">NDRE is useful for reading chlorophyll and nitrogen-related stress, especially once the crop canopy becomes denser and NDVI begins to saturate.</p>
+                    </div>
+                </aside>
+            </section>
+            <p class="moisture-about-text">About: Nutrient Mapping uses NDRE to highlight chlorophyll and nitrogen-related variation, helping locate nutrient stress before it becomes obvious visually.</p>
+            <div class="farm-section-divider" aria-hidden="true"></div>
+
+            <div class="farm-section-toolbar">
+                <div class="mapping-title-wrap">
+                    <h2 class="farm-box-heading">Early Growth Mapping</h2>
+                    <button type="button" class="mapping-help-btn" aria-label="Mapping help">
+                        <i class="fa-solid fa-question"></i>
+                    </button>
+                </div>
+                <div class="farm-box-actions">
+                    <button type="button" class="moisture-refresh-btn" data-map-refresh="msavi2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Refresh</span>
+                    </button>
+                    <button type="button" class="moisture-action-outline-btn">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Options</span>
+                    </button>
+                </div>
+            </div>
+            <section class="farm-map-insight-box satellite-analysis-box">
+                <div class="farm-map-column satellite-image-column" data-map-column="msavi2">
+                    <img src="/analysis-image/msavi2" alt="MSAVI2 early growth mapping of the farm" class="satellite-analysis-image" data-map-image="msavi2">
+                    <div class="moisture-loading" aria-hidden="true"><span></span></div>
+                </div>
+                <aside class="farm-map-side" aria-label="MSAVI2 early growth insights">
+                    <div class="farm-map-panel farm-legend-panel">
+                        <div class="moisture-legend">
+                            <div class="moisture-legend-row"><span class="index-color msavi-1"></span><span>Bare Soil / No Emergence</span></div>
+                            <div class="moisture-legend-row"><span class="index-color msavi-2"></span><span>Very Sparse Emergence</span></div>
+                            <div class="moisture-legend-row"><span class="index-color msavi-3"></span><span>Early Seedling Growth</span></div>
+                            <div class="moisture-legend-row"><span class="index-color msavi-4"></span><span>Good Seedling Establishment</span></div>
+                            <div class="moisture-legend-row"><span class="index-color msavi-5"></span><span>Dense / Healthy Young Crop</span></div>
+                        </div>
+                    </div>
+                    <div class="farm-map-panel farm-ai-panel">
+                        <h3>AI Thoughts</h3>
+                        <p data-ai-thought="msavi2">MSAVI2 reduces bare-soil noise, making it better for early crop stages when seedlings are sparse and standard vegetation indices can be misleading.</p>
+                    </div>
+                </aside>
+            </section>
+            <p class="moisture-about-text">About: Early Growth Mapping uses MSAVI2 to track emergence and seedling establishment while reducing the effect of exposed soil between young plants.</p>
+            <div class="farm-section-divider" aria-hidden="true"></div>
+
+            <div class="farm-section-toolbar">
+                <div class="mapping-title-wrap">
+                    <h2 class="farm-box-heading">Tillage &amp; Residue Mapping</h2>
+                    <button type="button" class="mapping-help-btn" aria-label="Mapping help">
+                        <i class="fa-solid fa-question"></i>
+                    </button>
+                </div>
+                <div class="farm-box-actions">
+                    <button type="button" class="moisture-refresh-btn" data-map-refresh="ndti">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Refresh</span>
+                    </button>
+                    <button type="button" class="moisture-action-outline-btn">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Options</span>
+                    </button>
+                </div>
+            </div>
+            <section class="farm-map-insight-box satellite-analysis-box">
+                <div class="farm-map-column satellite-image-column" data-map-column="ndti">
+                    <img src="/analysis-image/ndti" alt="NDTI tillage and residue mapping of the farm" class="satellite-analysis-image" data-map-image="ndti">
+                    <div class="moisture-loading" aria-hidden="true"><span></span></div>
+                </div>
+                <aside class="farm-map-side" aria-label="NDTI tillage and residue insights">
+                    <div class="farm-map-panel farm-legend-panel">
+                        <div class="moisture-legend">
+                            <div class="moisture-legend-row"><span class="index-color ndti-1"></span><span>Bare Soil / Intensive Tillage</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndti-2"></span><span>Moderate Tillage / Some Residue</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndti-3"></span><span>Conservation Tillage (Good Cover)</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndti-4"></span><span>No-Till / Heavy Crop Residue</span></div>
+                            <div class="moisture-legend-row"><span class="index-color ndti-5"></span><span>Very Dense Stubble / Cover Crop</span></div>
+                        </div>
+                    </div>
+                    <div class="farm-map-panel farm-ai-panel">
+                        <h3>AI Thoughts</h3>
+                        <p data-ai-thought="ndti">NDTI helps separate exposed soil, tilled areas, and residue cover. It can support decisions around conservation tillage and post-harvest residue management.</p>
+                    </div>
+                </aside>
+            </section>
+            <p class="moisture-about-text">About: Tillage &amp; Residue Mapping uses NDTI to show exposed soil and crop residue patterns, helping evaluate tillage intensity and ground cover.</p>
+            <div class="farm-section-divider" aria-hidden="true"></div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>

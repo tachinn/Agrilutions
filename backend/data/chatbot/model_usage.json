@@ -1,0 +1,92 @@
+{
+    "model_usage": [
+        {
+            "timestamp": "2026-05-26T06:36:41.846368+00:00",
+            "model": "crop_yield",
+            "inputs": {
+                "Item": "Cassava",
+                "Year": 2026.0,
+                "average_rain_fall_mm_per_year": 44.0,
+                "pesticides_tonnes": 4.0,
+                "avg_temp": 4.0
+            },
+            "outputs": [
+                {
+                    "name": "Predicted Yield",
+                    "value": 149971.82,
+                    "unit": "hg/ha"
+                }
+            ]
+        },
+        {
+            "timestamp": "2026-05-26T06:45:34.543377+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "0a5e9323-dbad-432d-ac58-d291718345d9___FREC_Scab 3417_90deg.JPG",
+                "image_mimetype": "image/jpeg"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Apple - Apple scab",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 99.45,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\data\\chatbot\\uploads\\disease_images\\20260526_121532_be951ddf.jpg"
+        },
+        {
+            "timestamp": "2026-05-26T07:40:26.436995+00:00",
+            "model": "fertilizer_quantity",
+            "inputs": {
+                "N": 22.0,
+                "P": 22.0,
+                "K": 2.0,
+                "OC": 2.0,
+                "Zinc": 2.0,
+                "Magnesium": 22.0,
+                "Ferrous": 22.0,
+                "Manganese": 2.0,
+                "Boron": 2.0,
+                "Calcium": 2.0,
+                "Sulphur": 2.0,
+                "Copper": 2.0,
+                "pH": 22.0,
+                "EC": 2.0,
+                "Sodium": 2.0,
+                "Free Lime": 2.0
+            },
+            "outputs": [
+                {
+                    "name": "Urea",
+                    "value": 94.69,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "DAP",
+                    "value": 10.12,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "MOP",
+                    "value": 115.73,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "SSP",
+                    "value": 267.95,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "Zinc Sulphate",
+                    "value": 5.52,
+                    "unit": "kg/ha"
+                }
+            ]
+        }
+    ]
+}

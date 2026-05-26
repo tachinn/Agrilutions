@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrilutions | Solutions</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+    <header class="navbar">
+        <div class="logo">
+            agri<span class="text-green">lutions</span>
+        </div>
+
+        <nav class="nav-links dashboard-nav">
+            <div class="nav-center">
+                <a href="/farm" class="nav-link">My Farm</a>
+                <a href="/assistant" class="nav-link">Ask AI</a>
+                <a href="/solutions" class="nav-link active">Solutions</a>
+            </div>
+            <button id="logout-btn" class="btn-logout">Logout</button>
+        </nav>
+    </header>
+
+    <main class="content-area solutions-content-area">
+        <section class="solutions-page">
+            <section class="solutions-intro">
+                <h1>AI Models for Smarter Farming</h1>
+                <p>Run crop, soil, market, pest, disease, fertilizer, and yield intelligence models designed to support practical farm decisions, compare field conditions, and turn your farm data into clear next actions. More to come in the near future. Stay Tuned.</p>
+            </section>
+            <div class="solutions-divider intro-divider" aria-hidden="true"></div>
+
+            <section class="flagship-row">
+                <div class="flagship-title">
+                    <span class="flagship-our">Our</span>
+                    <span class="flagship-gold">Flagship</span>
+                    <span class="flagship-green">Model</span>
+                    <div class="flagship-note-tags">
+                        <span class="flagship-note">The first model we made.</span>
+                        <span class="flagship-note">KVK Baramati Certified.</span>
+                        <span class="flagship-note">Trained on real soil data.</span>
+                        <span class="flagship-note">On Field Testing Planned.</span>
+                    </div>
+                </div>
+                <section class="solution-card solution-card-featured">
+                    <div class="solution-card-media">
+                        <span class="solution-badge">Live</span>
+                        <div class="solution-model-tags">
+                            <span>97% Accuracy</span>
+                            <span>20+ Crops</span>
+                            <span>NPK Ready</span>
+                        </div>
+                        <img class="solution-card-image" src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Fertilizer bags in a farm field">
+                    </div>
+                    <div class="solution-card-body">
+                        <h2>Fertilizer Quantity Predictor</h2>
+                        <p>Recommend fertilizer rates from 16 soil test values.</p>
+                        <div class="solution-io-grid">
+                            <div class="solution-io-block">
+                                <div class="solution-io-label">Inputs</div>
+                                <div class="solution-tags">
+                                    <span>N/P/K</span>
+                                    <span>OC + pH</span>
+                                    <span>11 soil metrics</span>
+                                </div>
+                            </div>
+                            <div class="solution-io-block">
+                                <div class="solution-io-label output">Outputs</div>
+                                <div class="solution-tags">
+                                    <span>Urea</span>
+                                    <span>DAP</span>
+                                    <span>MOP</span>
+                                    <span>SSP</span>
+                                    <span>Zinc SO4</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="solution-card-footer">
+                            <span>Updated 2d ago</span>
+                            <button type="button" class="solution-run-btn" id="fertilizer-model-run"><i class="fa-solid fa-play"></i> Run Model</button>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <div class="solutions-divider" aria-hidden="true"></div>
+            <section class="solutions-grid">
+                <article class="solution-card">
+                    <div class="solution-card-media">
+                        <span class="solution-badge">Live</span>
+                        <div class="solution-model-tags">
+                            <span>94% Accuracy</span>
+                            <span>15+ Crops</span>
+                            <span>Season Aware</span>
+                        </div>
+                        <img class="solution-card-image" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Golden crop field ready for harvest">
+                    </div>
+                    <div class="solution-card-body">
+                        <h2>Yield Predictor</h2>
+                        <p>Predict harvest yield from crop and climate inputs.</p>
+                        <div class="solution-io-grid">
+                            <div class="solution-io-block">
+                                <div class="solution-io-label">Inputs</div>
+                                <div class="solution-tags">
+                                    <span>crop</span>
+                                    <span>year</span>
+                                    <span>rainfall</span>
+                                    <span>pesticides</span>
+                                    <span>temperature</span>
+                                </div>
+                            </div>
+                            <div class="solution-io-block">
+                                <div class="solution-io-label output">Output</div>
+                                <div class="solution-tags">
+                                    <span>predicted yield</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="solution-card-footer">
+                            <span>Updated 5d ago</span>
+                            <button type="button" class="solution-run-btn" id="yield-model-run"><i class="fa-solid fa-play"></i> Run Model</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="solution-card">
+                    <div class="solution-card-media">
+                        <span class="solution-badge">Live</span>
+                        <div class="solution-model-tags">
+                            <span>96% Accuracy</span>
+                            <span>30+ Diseases</span>
+                            <span>Image Based</span>
+                        </div>
+                        <img class="solution-card-image" src="https://images.unsplash.com/photo-1598512752271-33f913a5af13?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Close view of crop leaves">
+                    </div>
+                    <div class="solution-card-body">
+                        <h2>Disease Detector</h2>
+                        <p>Classify crop disease from one uploaded leaf image.</p>
+                        <div class="solution-io-grid">
+                            <div class="solution-io-block">
+                                <div class="solution-io-label">Input</div>
+                                <div class="solution-tags">
+                                    <span>leaf image</span>
+                                </div>
+                            </div>
+                            <div class="solution-io-block">
+                                <div class="solution-io-label output">Outputs</div>
+                                <div class="solution-tags">
+                                    <span>disease</span>
+                                    <span>confidence</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="solution-card-footer">
+                            <span>Updated 1w ago</span>
+                            <button type="button" class="solution-run-btn" id="disease-model-run"><i class="fa-solid fa-play"></i> Run Model</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="solution-card">
+                    <div class="solution-card-media">
+                        <span class="solution-badge">Live</span>
+                        <div class="solution-model-tags">
+                            <span>95% Accuracy</span>
+                            <span>40+ Pests</span>
+                            <span>Image Based</span>
+                        </div>
+                        <img class="solution-card-image" src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Close view of green crop leaves">
+                    </div>
+                    <div class="solution-card-body">
+                        <h2>Pest Detection</h2>
+                        <p>Identify pest pressure from crop images.</p>
+                        <div class="solution-ongoing">
+                            <span>We are working...</span>
+                            <small>ETA: 4 weeks</small>
+                        </div>
+                    </div>
+                </article>
+                <article class="solution-card">
+                    <div class="solution-card-media">
+                        <span class="solution-badge">Live</span>
+                        <div class="solution-model-tags">
+                            <span>91% Accuracy</span>
+                            <span>Market Aware</span>
+                            <span>Trend Based</span>
+                        </div>
+                        <img class="solution-card-image" src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Fresh vegetables arranged at a market">
+                    </div>
+                    <div class="solution-card-body">
+                        <h2>Price Predictor</h2>
+                        <p>Forecast market price from crop and timing signals.</p>
+                        <div class="solution-ongoing">
+                            <span>We are working...</span>
+                            <small>ETA: 2 weeks</small>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </section>
+    </main>
+
+    <div class="model-modal" id="fertilizer-model-modal" aria-hidden="true">
+        <div class="model-modal-backdrop" data-fertilizer-close></div>
+        <section class="model-modal-panel" role="dialog" aria-modal="true" aria-labelledby="fertilizer-modal-title">
+            <button type="button" class="model-modal-close" data-fertilizer-close aria-label="Close model">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="model-modal-header">
+                <span class="model-modal-kicker">Flagship Model</span>
+                <h2 id="fertilizer-modal-title">Fertilizer Quantity Predictor</h2>
+                <p>Enter soil test values to estimate recommended fertilizer quantities per hectare.</p>
+            </div>
+
+            <form class="fertilizer-form" id="fertilizer-predict-form">
+                <div class="model-modal-step" id="fertilizer-input-step">
+                    <div class="model-modal-section-title">Inputs</div>
+                    <div class="fertilizer-input-grid" id="fertilizer-input-grid"></div>
+                    <button type="submit" class="solution-run-btn fertilizer-predict-btn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        Predict
+                    </button>
+                </div>
+
+                <div class="fertilizer-loading" id="fertilizer-loading" aria-live="polite">
+                    <span></span>
+                    <p>Calculating recommendation...</p>
+                </div>
+
+                <div class="model-modal-step fertilizer-output-step" id="fertilizer-output-step">
+                    <div class="model-modal-section-title">Outputs</div>
+                    <div class="fertilizer-output-grid" id="fertilizer-output-grid"></div>
+                    <button type="button" class="btn-outline fertilizer-back-btn" id="fertilizer-back-btn">Edit Inputs</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div class="model-modal" id="yield-model-modal" aria-hidden="true">
+        <div class="model-modal-backdrop" data-yield-close></div>
+        <section class="model-modal-panel" role="dialog" aria-modal="true" aria-labelledby="yield-modal-title">
+            <button type="button" class="model-modal-close" data-yield-close aria-label="Close model">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="model-modal-header">
+                <span class="model-modal-kicker">Live Model</span>
+                <h2 id="yield-modal-title">Yield Predictor</h2>
+                <p>Enter seasonal and crop indicators to estimate expected yield.</p>
+            </div>
+
+            <form class="fertilizer-form" id="yield-predict-form">
+                <div class="model-modal-step" id="yield-input-step">
+                    <div class="model-modal-section-title">Inputs</div>
+                    <div class="fertilizer-input-grid yield-input-grid">
+                        <div class="fertilizer-field">
+                            <label for="yield-item"><span>Crop</span><span>item</span></label>
+                            <select id="yield-item" name="Item" required></select>
+                        </div>
+                        <div class="fertilizer-field">
+                            <label for="yield-year"><span>Year</span><span>year</span></label>
+                            <input id="yield-year" name="Year" type="number" min="1900" max="2100" value="2026" required>
+                        </div>
+                        <div class="fertilizer-field">
+                            <label for="yield-rainfall"><span>Rainfall</span><span>mm/year</span></label>
+                            <input id="yield-rainfall" name="average_rain_fall_mm_per_year" type="number" step="any" required>
+                        </div>
+                        <div class="fertilizer-field">
+                            <label for="yield-pesticides"><span>Pesticides</span><span>tonnes</span></label>
+                            <input id="yield-pesticides" name="pesticides_tonnes" type="number" step="any" required>
+                        </div>
+                        <div class="fertilizer-field">
+                            <label for="yield-temp"><span>Avg Temp</span><span>C</span></label>
+                            <input id="yield-temp" name="avg_temp" type="number" step="any" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="solution-run-btn fertilizer-predict-btn">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Predict
+                    </button>
+                </div>
+
+                <div class="fertilizer-loading" id="yield-loading" aria-live="polite">
+                    <span></span>
+                    <p>Calculating yield...</p>
+                </div>
+
+                <div class="model-modal-step fertilizer-output-step" id="yield-output-step">
+                    <div class="model-modal-section-title">Outputs</div>
+                    <div class="fertilizer-output-grid yield-output-grid" id="yield-output-grid"></div>
+                    <button type="button" class="btn-outline fertilizer-back-btn" id="yield-back-btn">Edit Inputs</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div class="model-modal" id="disease-model-modal" aria-hidden="true">
+        <div class="model-modal-backdrop" data-disease-close></div>
+        <section class="model-modal-panel" role="dialog" aria-modal="true" aria-labelledby="disease-modal-title">
+            <button type="button" class="model-modal-close" data-disease-close aria-label="Close model">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="model-modal-header">
+                <span class="model-modal-kicker">Live Model</span>
+                <h2 id="disease-modal-title">Disease Detector</h2>
+                <p>Upload a leaf image to identify the most likely crop disease and confidence score.</p>
+            </div>
+
+            <form class="fertilizer-form" id="disease-predict-form">
+                <div class="model-modal-step" id="disease-input-step">
+                    <div class="model-modal-section-title">Input</div>
+                    <label class="image-upload-box" for="disease-image-input">
+                        <input id="disease-image-input" name="image" type="file" accept="image/*" required>
+                        <span class="image-upload-icon"><i class="fa-solid fa-image"></i></span>
+                        <strong id="disease-file-name">Choose leaf image</strong>
+                        <small id="disease-upload-hint">PNG, JPG, JPEG, or WEBP</small>
+                    </label>
+                    <div class="model-action-row">
+                        <button type="button" class="btn-outline" id="disease-change-image-btn">Change Image</button>
+                        <button type="submit" class="solution-run-btn fertilizer-predict-btn">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            Predict
+                        </button>
+                    </div>
+                </div>
+
+                <div class="fertilizer-loading" id="disease-loading" aria-live="polite">
+                    <span></span>
+                    <p>Analyzing leaf image...</p>
+                </div>
+
+                <div class="model-modal-step fertilizer-output-step" id="disease-output-step">
+                    <div class="model-modal-section-title">Outputs</div>
+                    <div class="fertilizer-output-grid disease-output-grid" id="disease-output-grid"></div>
+                    <button type="button" class="btn-outline fertilizer-back-btn" id="disease-back-btn">Change Image</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>

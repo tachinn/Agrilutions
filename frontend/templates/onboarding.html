@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrilutions | Onboarding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .onboard-page {
+            background: #0a0a0c;
+            padding-bottom: 104px;
+        }
+
+        .field-panel {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 34px 0;
+        }
+
+        .field-panel:first-child {
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .custom-input,
+        .custom-select,
+        .custom-textarea {
+            width: 100%;
+            padding: 12px 14px;
+        }
+
+        .crop-time:not(.has-value):not(:focus) {
+            color: transparent;
+        }
+
+        .month-input-wrap {
+            position: relative;
+        }
+
+        .crop-time {
+            padding-right: 42px;
+        }
+
+        .crop-time::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0;
+        }
+
+        .month-input-icon {
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            color: #ffffff;
+            font-size: 16px;
+            line-height: 1;
+            pointer-events: none;
+            transform: translateY(-50%);
+        }
+
+        .pill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e5e7eb;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 7px 12px;
+        }
+
+        #map {
+            height: 520px;
+            border-radius: 0;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mapping-controls .btn-outline,
+        .mapping-controls .btn-primary,
+        .mapping-controls .custom-input {
+            border-radius: 0 !important;
+            font-size: 0.875rem;
+            height: 42px;
+            line-height: 1;
+            padding: 0 18px;
+        }
+
+        .crop-row {
+            border-radius: 0 !important;
+            grid-template-columns: minmax(170px, 1.25fr) minmax(150px, 1.05fr) minmax(190px, 1.35fr) minmax(150px, 1.05fr) 48px !important;
+        }
+
+        .onboard-action-button {
+            border-radius: 0 !important;
+            font-size: 0.875rem;
+            height: 42px;
+            line-height: 1;
+            padding: 0 18px;
+        }
+
+        .custom-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image:
+                linear-gradient(45deg, transparent 50%, #ffffff 50%),
+                linear-gradient(135deg, #ffffff 50%, transparent 50%);
+            background-position:
+                calc(100% - 30px) 50%,
+                calc(100% - 24px) 50%;
+            background-repeat: no-repeat;
+            background-size: 6px 6px, 6px 6px;
+            padding-right: 42px;
+        }
+
+        .map-search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .location-suggestions {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            z-index: 30;
+            display: none;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #101014;
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.32);
+            max-height: 240px;
+            overflow-y: auto;
+        }
+
+        .location-suggestion {
+            width: 100%;
+            border: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: transparent;
+            color: #e5e7eb;
+            cursor: pointer;
+            padding: 12px 14px;
+            text-align: left;
+        }
+
+        .location-suggestion:hover {
+            background: rgba(34, 197, 94, 0.12);
+        }
+
+        .crop-row > div {
+            grid-column: auto !important;
+        }
+
+        @media (max-width: 767px) {
+            .crop-row {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        #map .leaflet-pane,
+        #map .leaflet-top,
+        #map .leaflet-bottom {
+            z-index: 1;
+        }
+
+        .onboard-submit-bar {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            z-index: 80;
+            width: 100vw;
+            background: rgba(10, 10, 12, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 16px 0 18px;
+            padding-right: calc((100vw - var(--content-width)) / 2);
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body class="dashboard-body onboard-page">
+    <header class="navbar">
+        <div class="logo">agri<span class="text-green">lutions</span></div>
+        <nav class="nav-links">
+            <a href="/" class="btn-logout">Cancel</a>
+        </nav>
+    </header>
+
+    <main class="content-area">
+        <section class="field-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8">
+                <div>
+                    <p class="text-green font-semibold mb-2">Location</p>
+                    <h3 class="text-2xl font-bold text-white">Farm address</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="input-group">
+                        <label>STATE</label>
+                        <input type="text" id="farm-state" class="custom-input" placeholder="e.g. Maharashtra">
+                    </div>
+                    <div class="input-group">
+                        <label>DISTRICT</label>
+                        <input type="text" id="farm-district" class="custom-input" placeholder="e.g. Pune">
+                    </div>
+                    <div class="input-group">
+                        <label>TALUKA</label>
+                        <input type="text" id="farm-taluka" class="custom-input" placeholder="e.g. Baramati">
+                    </div>
+                    <div class="input-group">
+                        <label>TOWN / VILLAGE</label>
+                        <input type="text" id="farm-city" class="custom-input" placeholder="e.g. Baramati">
+                    </div>
+                    <div class="input-group md:col-span-2">
+                        <label>ADDRESS / LANDMARK</label>
+                        <input type="text" id="farm-address" class="custom-input" placeholder="e.g. Near Bus Stop">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="field-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8">
+                <div>
+                    <p class="text-green font-semibold mb-2">Mapping</p>
+                    <h3 class="text-2xl font-bold text-white">Farm boundary</h3>
+                </div>
+                <div>
+                    <div class="mapping-controls flex flex-col md:flex-row gap-3 mb-4 items-stretch">
+                        <div class="map-search-wrap">
+                            <input type="text" id="map-search" class="custom-input" placeholder="Search village or area to center map..." autocomplete="off">
+                            <div id="location-suggestions" class="location-suggestions"></div>
+                        </div>
+                        <button onclick="undoPoint()" class="btn-outline">Undo</button>
+                        <button onclick="generateBoundary()" class="btn-primary onboard-action-button whitespace-nowrap">Generate Boundary</button>
+                        <button onclick="resetFarm()" class="btn-outline">Reset</button>
+                    </div>
+                    <div id="map"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="field-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8">
+                <div>
+                    <p class="text-green font-semibold mb-2">Crops</p>
+                    <h3 class="text-2xl font-bold text-white">Crop details</h3>
+                </div>
+                <div>
+                    <div class="flex justify-end mb-4">
+                        <button onclick="addCropRow()" class="btn-primary onboard-action-button"><i class="fa-solid fa-plus"></i> Add Crop</button>
+                    </div>
+                    <div id="crops-container" class="space-y-4">
+                        <div class="crop-row grid grid-cols-1 md:grid-cols-12 gap-4 items-end bg-white/5 p-5 rounded-xl border border-white/10">
+                            <div class="md:col-span-3 input-group">
+                                <label>CROP NAME</label>
+                                <input type="text" class="crop-name custom-input" placeholder="e.g. Wheat">
+                            </div>
+                            <div class="md:col-span-3 input-group">
+                                <label>LAND SIZE (ACRES)</label>
+                                <input type="number" class="crop-size custom-input" placeholder="e.g. 5">
+                            </div>
+                            <div class="md:col-span-3 input-group">
+                                <label>PLANTING TIME</label>
+                                <div class="month-input-wrap">
+                                    <input type="month" class="crop-time custom-input" style="color-scheme: dark;">
+                                    <i class="fa-regular fa-calendar month-input-icon" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                            <div class="md:col-span-3 input-group">
+                                <label>STATUS</label>
+                                <select class="crop-status custom-select">
+                                    <option value="Healthy">Healthy</option>
+                                    <option value="Diseased">Diseased</option>
+                                    <option value="Harvesting Soon">Harvesting Soon</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-1">
+                                <button onclick="removeCropRow(this)" class="btn-outline w-full" title="Remove crop">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="field-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8">
+                <div>
+                    <p class="text-green font-semibold mb-2">Resources</p>
+                    <h3 class="text-2xl font-bold text-white">Machines and fertilizers</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="input-group">
+                        <label>MACHINES YOU OWN</label>
+                        <input type="text" id="mach-input" class="custom-input" placeholder="Type a machine and press Enter">
+                        <div id="mach-container" class="flex flex-wrap gap-2 mt-3 min-h-[34px]"></div>
+                    </div>
+                    <div class="input-group">
+                        <label>FERTILIZERS YOU USE</label>
+                        <select id="fert-select" onchange="addFertilizerFromSelect(this)" class="custom-select">
+                            <option value="" disabled selected>Select a common fertilizer to add...</option>
+                            <option value="Urea (Nitrogen)">Urea (Nitrogen)</option>
+                            <option value="DAP (Di-ammonium Phosphate)">DAP (Di-ammonium Phosphate)</option>
+                            <option value="MOP (Muriate of Potash)">MOP (Muriate of Potash)</option>
+                            <option value="SSP (Single Super Phosphate)">SSP (Single Super Phosphate)</option>
+                            <option value="NPK (Complex)">NPK (Complex)</option>
+                            <option value="Zinc Sulphate">Zinc Sulphate</option>
+                            <option value="Ammonium Sulphate">Ammonium Sulphate</option>
+                            <option value="CAN (Calcium Ammonium Nitrate)">CAN</option>
+                            <option value="Compost">Organic Compost</option>
+                            <option value="Vermicompost">Vermicompost</option>
+                        </select>
+                        <div id="fert-container" class="flex flex-wrap gap-2 mt-3 min-h-[34px]"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="field-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8">
+                <div>
+                    <p class="text-green font-semibold mb-2">Others</p>
+                    <h3 class="text-2xl font-bold text-white">Problems and notes</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="input-group">
+                        <label>PROBLEMS FACED</label>
+                        <input type="text" id="prob-input" class="custom-input" placeholder="Type a problem and press Enter">
+                        <div id="prob-container" class="flex flex-wrap gap-2 mt-3 min-h-[34px]"></div>
+                    </div>
+                    <div class="input-group">
+                        <label>SPECIFIC NOTES / COMMENTS</label>
+                        <textarea id="notes-input" class="custom-textarea min-h-[180px]" placeholder="Soil quality, past farming history, expectations, or any other details..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="field-panel flex justify-end onboard-submit-bar">
+            <button class="btn-primary btn-large" onclick="finalizeOnboarding()">Proceed</button>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script>
+        const probsArray = [];
+        const machsArray = [];
+        const fertsArray = [];
+
+        function addCropRow() {
+            const container = document.getElementById('crops-container');
+            const row = container.querySelector('.crop-row').cloneNode(true);
+            row.querySelectorAll('input').forEach(input => input.value = '');
+            row.querySelectorAll('.crop-time').forEach(input => input.classList.remove('has-value'));
+            row.querySelector('.crop-status').value = 'Healthy';
+            container.appendChild(row);
+            setupMonthInputs(row);
+        }
+
+        function removeCropRow(button) {
+            const rows = document.querySelectorAll('.crop-row');
+            if (rows.length === 1) {
+                rows[0].querySelectorAll('input').forEach(input => input.value = '');
+                rows[0].querySelectorAll('.crop-time').forEach(input => input.classList.remove('has-value'));
+                rows[0].querySelector('.crop-status').value = 'Healthy';
+                return;
+            }
+            button.closest('.crop-row').remove();
+        }
+
+        function setupMonthInputs(scope = document) {
+            scope.querySelectorAll('.crop-time').forEach(input => {
+                input.addEventListener('input', () => {
+                    input.classList.toggle('has-value', Boolean(input.value));
+                });
+            });
+        }
+
+        function setupTagging(inputId, containerId, store) {
+            const input = document.getElementById(inputId);
+            input.addEventListener('keypress', event => {
+                if (event.key !== 'Enter') return;
+                event.preventDefault();
+                const value = input.value.trim();
+                if (value && !store.includes(value)) {
+                    store.push(value);
+                    renderTags(containerId, store);
+                }
+                input.value = '';
+            });
+        }
+
+        function renderTags(containerId, store) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            store.forEach(item => {
+                const tag = document.createElement('span');
+                tag.className = 'pill-tag';
+                tag.dataset.value = item;
+                tag.innerHTML = `${item} <i class="fa-solid fa-xmark cursor-pointer hover:text-red-400" onclick="removeTag('${containerId}', '${item}')"></i>`;
+                container.appendChild(tag);
+            });
+        }
+
+        function removeTag(containerId, item) {
+            const stores = {
+                'prob-container': probsArray,
+                'mach-container': machsArray,
+                'fert-container': fertsArray
+            };
+            const store = stores[containerId];
+            const index = store.indexOf(item);
+            if (index > -1) store.splice(index, 1);
+            renderTags(containerId, store);
+        }
+
+        function addFertilizerFromSelect(selectElement) {
+            const value = selectElement.value;
+            if (value && !fertsArray.includes(value)) {
+                fertsArray.push(value);
+                renderTags('fert-container', fertsArray);
+            }
+            selectElement.selectedIndex = 0;
+        }
+
+        setupTagging('prob-input', 'prob-container', probsArray);
+        setupTagging('mach-input', 'mach-container', machsArray);
+        setupMonthInputs();
+    </script>
+</body>
+</html>
