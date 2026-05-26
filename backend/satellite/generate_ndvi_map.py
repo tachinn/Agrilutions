@@ -14,7 +14,7 @@ PROJECT_ROOT = BACKEND_DIR.parent
 IMAGE_DIR = BASE_DIR / "images"
 IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 
-DATA_FILE = BACKEND_DIR / "data" / "farm_data.json"
+DATA_FILE = BACKEND_DIR / "farm_data.json"
 
 OUTPUT_IMAGE = IMAGE_DIR / "ndvi_map.jpg"
 

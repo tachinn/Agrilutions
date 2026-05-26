@@ -11,7 +11,7 @@ from env_config import GEMINI_API_KEY, GEMINI_MODEL_NAME
 BASE_DIR = Path(__file__).resolve().parent
 SATELLITE_DIR = BASE_DIR
 BACKEND_DIR = SATELLITE_DIR.parent
-DATA_FILE = BACKEND_DIR / "data" / "farm_data.json"
+DATA_FILE = BACKEND_DIR / "farm_data.json"
 IMAGE_DIR = SATELLITE_DIR / "images"
 
 MAP_THOUGHT_CONFIG = {

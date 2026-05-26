@@ -10,3 +10,7 @@ torchvision
 pillow
 google-generativeai
 python-dotenv
+langchain
+langchain-community
+langchain-text-splitters
+pypdf

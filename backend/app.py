@@ -8,6 +8,11 @@ import subprocess
 import sys
 import uuid
 
+try:
+    from chatbot.rag.pdf_rag import PdfRagService
+except ImportError:
+    from backend.chatbot.rag.pdf_rag import PdfRagService
+
 BACKEND_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BACKEND_DIR.parent
 FRONTEND_DIR = PROJECT_ROOT / 'frontend'
@@ -20,17 +25,22 @@ app = Flask(
     static_url_path='/static'
 )
 
-DATA_DIR = BACKEND_DIR / 'data'
-DATA_FILE = DATA_DIR / 'farm_data.json'
-CHATBOT_DIR = DATA_DIR / 'chatbot'
+DATA_FILE = BACKEND_DIR / 'farm_data.json'
+CHATBOT_DIR = BACKEND_DIR / 'chatbot'
 USAGE_FILE = CHATBOT_DIR / 'model_usage.json'
 HISTORY_FILE = CHATBOT_DIR / 'chat_history.json'
 USER_FILE = CHATBOT_DIR / 'user_context.json'
 CHATBOT_UPLOADS_DIR = CHATBOT_DIR / 'uploads'
 IMAGE_DETECTION_IMAGE_DIR = CHATBOT_UPLOADS_DIR / 'disease_images'
 CHATBOT_UPLOAD_DIR = CHATBOT_UPLOADS_DIR / 'chat_images'
+CHATBOT_RAG_DIR = CHATBOT_DIR / 'rag'
+CHATBOT_RAG_FILES_DIR = CHATBOT_RAG_DIR / 'files'
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL_NAME = os.getenv("GEMINI_MODEL_NAME", "gemini-3.1-flash-lite")
+try:
+    PDF_RAG_TOP_K = int(os.getenv("PDF_RAG_TOP_K", "4"))
+except ValueError:
+    PDF_RAG_TOP_K = 4
 IMAGE_SEARCH_DIRS = [
     BACKEND_DIR,
     BACKEND_DIR / 'satellite',
@@ -141,6 +151,7 @@ DISEASE_MODEL_DIR = MODELS_DIR / 'disease_detection'
 _disease_model = None
 _disease_class_names = None
 _disease_transforms = None
+pdf_rag_service = PdfRagService(CHATBOT_RAG_FILES_DIR)
 
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
 
@@ -351,16 +362,22 @@ def save_chat_uploads(uploaded_files):
         saved_paths.append(str(image_path.resolve().relative_to(PROJECT_ROOT)))
     return saved_paths
 
-def build_assistant_prompt(message, user_profile, chat_history, recent_usage):
+def build_assistant_prompt(message, user_profile, chat_history, recent_usage, pdf_context):
+    pdf_context_text = pdf_context.get("context") if isinstance(pdf_context, dict) else ""
+    pdf_sources = pdf_context.get("sources") if isinstance(pdf_context, dict) else []
     return "\n\n".join([
         "You are Agrilutions Ask AI, a practical farming assistant for the logged-in user's farm.",
         "Answer only what the user asked. Do not volunteer satellite analysis, model history, or farm recommendations unless the user's message asks for that kind of help.",
         "For greetings, small talk, or short acknowledgements, reply naturally in one short sentence.",
-        "Use the user's farm profile, satellite map context, chat history, and recent model outputs only when they are relevant to the current message.",
+        "Use the user's farm profile, satellite map context, chat history, recent model outputs, and PDF knowledge base only when they are relevant to the current message.",
+        "When PDF context is relevant, base your answer on the provided excerpts and mention the PDF source name/page briefly when useful.",
+        "If the PDFs do not contain enough information for the user's question, say that the PDF knowledge base does not have enough detail instead of inventing an answer.",
         "If images are attached, inspect them and include observations related to the user's question. Keep advice clear, actionable, and concise.",
         f"USER FARM CONTEXT FROM user.json:\n{json.dumps(user_profile, indent=2)}",
         f"RECENT CHAT HISTORY FROM history.json:\n{json.dumps(chat_history, indent=2)}",
         f"PREVIOUS 3 MODEL USAGE ENTRIES FROM usage.json:\n{json.dumps(recent_usage, indent=2)}",
+        f"RELEVANT PDF KNOWLEDGE BASE EXCERPTS FROM backend/chatbot/rag/files:\n{pdf_context_text or '[No relevant PDF excerpts found.]'}",
+        f"PDF SOURCES FOR THE EXCERPTS:\n{json.dumps(pdf_sources, indent=2)}",
         f"CURRENT USER MESSAGE:\n{message or '[User attached image(s) without text.]'}"
     ])
 
@@ -421,7 +438,8 @@ def generate_assistant_reply(message, uploaded_image_paths):
     user_profile = sync_user_context()
     chat_history = get_chat_history()
     recent_usage = get_recent_model_usage(3)
-    prompt = build_assistant_prompt(message, user_profile, chat_history, recent_usage)
+    pdf_context = pdf_rag_service.retrieve(message, k=PDF_RAG_TOP_K)
+    prompt = build_assistant_prompt(message, user_profile, chat_history, recent_usage, pdf_context)
     images = open_context_images(user_profile, uploaded_image_paths)
 
     genai.configure(api_key=GEMINI_API_KEY)
@@ -434,7 +452,7 @@ def generate_assistant_reply(message, uploaded_image_paths):
     return reply
 
 def resolve_project_image(image_name):
-    """Finds generated project images after backend/data files were moved."""
+    """Finds generated project images after backend files were moved."""
     if not image_name:
         return None
 
