@@ -1,3 +1,64 @@
 .env
 __pycache__/
 *.pyc
+
+# Python / environment
+.venv/
+venv/
+env/
+*.pyo
+*.pyd
+.Python
+pip-wheel-metadata/
+
+# Secrets and local config
+.env.*
+gee-key.json
+*service_account*.json
+
+# Large trained model artifacts
+backend/models/**/*.pkl
+backend/models/**/*.pth
+backend/models/**/*.pt
+backend/models/**/*.joblib
+backend/models/**/*.onnx
+
+# Training datasets and generated training artifacts
+training/**/*.csv
+training/**/*.xlsx
+training/**/*.xls
+training/**/*.parquet
+training/**/*.pkl
+training/**/*.pth
+training/**/*.pt
+training/**/*.joblib
+training/**/*.jpg
+training/**/*.jpeg
+training/**/*.png
+training/**/Dataset/**
+training/**/dataset/**
+
+# Runtime uploads and knowledge files generated locally
+backend/chatbot/uploads/**
+backend/chatbot/rag/files/**
+!backend/chatbot/uploads/
+!backend/chatbot/uploads/chat_images/
+!backend/chatbot/uploads/disease_images/
+!backend/chatbot/uploads/chat_images/.gitkeep
+!backend/chatbot/uploads/disease_images/.gitkeep
+!backend/chatbot/rag/files/.gitkeep
+
+# Generated satellite outputs
+backend/satellite/images/**
+!backend/satellite/images/.gitkeep
+
+# Caches
+**/__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Notebooks / OS metadata
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
