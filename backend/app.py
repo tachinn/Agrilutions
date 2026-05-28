@@ -16,7 +16,7 @@ except ImportError:
 BACKEND_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BACKEND_DIR.parent
 FRONTEND_DIR = PROJECT_ROOT / 'frontend'
-load_dotenv(PROJECT_ROOT / '.env')
+load_dotenv(PROJECT_ROOT / '.env', override=True)
 
 app = Flask(
     __name__,
@@ -35,8 +35,8 @@ IMAGE_DETECTION_IMAGE_DIR = CHATBOT_UPLOADS_DIR / 'disease_images'
 CHATBOT_UPLOAD_DIR = CHATBOT_UPLOADS_DIR / 'chat_images'
 CHATBOT_RAG_DIR = CHATBOT_DIR / 'rag'
 CHATBOT_RAG_FILES_DIR = CHATBOT_RAG_DIR / 'files'
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL_NAME = os.getenv("GEMINI_MODEL_NAME", "gemini-3.1-flash-lite")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip().strip('"').strip("'")
+GEMINI_MODEL_NAME = os.getenv("GEMINI_MODEL_NAME", "gemini-3.1-flash-lite").strip().strip('"').strip("'")
 try:
     PDF_RAG_TOP_K = int(os.getenv("PDF_RAG_TOP_K", "4"))
 except ValueError:
