@@ -43,3 +43,19 @@ def get_earth_engine_credentials():
         service_account["project_id"],
         json.dumps(service_account)
     )
+
+
+def load_farm_geometry(data_file):
+    """Loads the saved farm boundary geometry for satellite scripts."""
+    try:
+        with Path(data_file).open("r", encoding="utf-8") as file:
+            farm_data = json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError) as exc:
+        raise RuntimeError("Farm data is missing or invalid. Complete onboarding before refreshing satellite maps.") from exc
+
+    geojson = (farm_data or {}).get("geojson") or {}
+    geometry = geojson.get("geometry") if isinstance(geojson, dict) else None
+    if not isinstance(geometry, dict) or not geometry.get("coordinates"):
+        raise RuntimeError("Farm boundary is missing. Complete onboarding or refill backend/farm_data.json before refreshing satellite maps.")
+
+    return geometry

@@ -1,11 +1,10 @@
 from datetime import date, timedelta
 from pathlib import Path
-import json
 
 import ee
 import requests
 
-from env_config import get_earth_engine_credentials
+from env_config import get_earth_engine_credentials, load_farm_geometry
 
 BASE_DIR = Path(__file__).resolve().parent
 BACKEND_DIR = BASE_DIR.parent
@@ -57,9 +56,7 @@ def main():
     credentials = ee.ServiceAccountCredentials(service_account_email, key_data=key_data)
     ee.Initialize(credentials, project=gee_project)
 
-    with DATA_FILE.open("r", encoding="utf-8") as file:
-        farm_data = json.load(file)
-    farm_poly = ee.Geometry(farm_data["geojson"]["geometry"])
+    farm_poly = ee.Geometry(load_farm_geometry(DATA_FILE))
 
     ui_perfect_bbox = calculate_perfect_aspect_ratio_bbox(farm_poly)
 

@@ -158,9 +158,36 @@ app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
 def get_farm_data():
     """Helper to read the farm database file."""
     if not DATA_FILE.exists():
-        return DEFAULT_FARM_DATA
-    with DATA_FILE.open('r', encoding='utf-8') as f:
-        return json.load(f)
+        return get_default_farm_data()
+    try:
+        with DATA_FILE.open('r', encoding='utf-8') as f:
+            data = json.load(f)
+    except json.JSONDecodeError:
+        return get_default_farm_data()
+
+    if not isinstance(data, dict):
+        return get_default_farm_data()
+
+    default_data = get_default_farm_data()
+    for key, value in default_data.items():
+        data.setdefault(key, value)
+    return data
+
+def get_default_farm_data():
+    """Returns a fresh default farm-data object."""
+    return json.loads(json.dumps(DEFAULT_FARM_DATA))
+
+def get_farm_boundary_geometry(farm_data):
+    """Returns the saved GeoJSON geometry only when a farm boundary exists."""
+    geojson = (farm_data or {}).get("geojson") or {}
+    if not isinstance(geojson, dict):
+        return None
+
+    geometry = geojson.get("geometry")
+    if not isinstance(geometry, dict) or not geometry.get("coordinates"):
+        return None
+
+    return geometry
 
 def read_json_file(path, default):
     """Reads JSON files that may be empty while preserving a known shape."""
@@ -789,6 +816,13 @@ def refresh_map(map_type):
     config = MAP_CONFIG.get(map_type)
     if not config:
         return jsonify({"success": False, "error": "Unknown map type."}), 404
+
+    farm_data = get_farm_data()
+    if not get_farm_boundary_geometry(farm_data):
+        return jsonify({
+            "success": False,
+            "error": "Farm boundary is missing. Complete onboarding or refill backend/farm_data.json before refreshing satellite maps."
+        }), 400
 
     script_path = BACKEND_DIR / 'satellite' / config["script"]
     thought_script_path = BACKEND_DIR / 'satellite' / 'generate_ai_thoughts.py'
