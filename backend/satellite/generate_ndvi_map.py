@@ -1,10 +1,11 @@
 from datetime import date, timedelta
 from pathlib import Path
+import json
 
 import ee
 import requests
 
-from env_config import get_earth_engine_credentials, load_farm_geometry
+from env_config import get_earth_engine_credentials, load_farm_data
 
 BASE_DIR = Path(__file__).resolve().parent
 BACKEND_DIR = BASE_DIR.parent
@@ -76,7 +77,8 @@ def main():
     credentials = ee.ServiceAccountCredentials(service_account_email, key_data=key_data)
     ee.Initialize(credentials, project=gee_project)
 
-    farm_poly = ee.Geometry(load_farm_geometry(DATA_FILE))
+    farm_data, farm_geometry = load_farm_data(DATA_FILE)
+    farm_poly = ee.Geometry(farm_geometry)
 
     # Calculate the perfect UI bounding box using your logic
     ui_perfect_bbox = calculate_perfect_aspect_ratio_bbox(farm_poly)
