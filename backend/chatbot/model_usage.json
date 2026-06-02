@@ -1,3 +1,539 @@
 {
-    "model_usage": []
+    "model_usage": [
+        {
+            "timestamp": "2026-05-28T00:30:16.549975+00:00",
+            "model": "fertilizer_quantity",
+            "inputs": {
+                "N": 1.0,
+                "P": 1.0,
+                "K": 1.0,
+                "OC": 1.0,
+                "Zinc": 1.0,
+                "Magnesium": 1.0,
+                "Ferrous": 1.0,
+                "Manganese": 1.0,
+                "Boron": 1.0,
+                "Calcium": 1.0,
+                "Sulphur": 1.0,
+                "Copper": 1.0,
+                "pH": 1.0,
+                "EC": -11.0,
+                "Sodium": 1.0,
+                "Free Lime": 1.0
+            },
+            "outputs": [
+                {
+                    "name": "Urea",
+                    "value": 157.77,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "DAP",
+                    "value": 198.53,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "MOP",
+                    "value": 116.28,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "SSP",
+                    "value": 250.21,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "Zinc Sulphate",
+                    "value": 24.49,
+                    "unit": "kg/ha"
+                }
+            ]
+        },
+        {
+            "timestamp": "2026-05-28T00:30:29.337978+00:00",
+            "model": "crop_yield",
+            "inputs": {
+                "Item": "Cassava",
+                "Year": 2026.0,
+                "average_rain_fall_mm_per_year": 22.0,
+                "pesticides_tonnes": 22.0,
+                "avg_temp": 222.0
+            },
+            "outputs": [
+                {
+                    "name": "Predicted Yield",
+                    "value": 194450.3,
+                    "unit": "hg/ha"
+                }
+            ]
+        },
+        {
+            "timestamp": "2026-05-28T00:30:43.484876+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "Image.png",
+                "image_mimetype": "image/png"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Corn (maize) - Cercospora leaf spot Gray leaf spot",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 57.39,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\chatbot\\uploads\\disease_images\\20260528_060041_01c83ff5.png"
+        },
+        {
+            "timestamp": "2026-05-28T00:37:07.452061+00:00",
+            "model": "fertilizer_quantity",
+            "inputs": {
+                "N": 2.0,
+                "P": 2.0,
+                "K": 2.0,
+                "OC": 22.0,
+                "Zinc": 2.0,
+                "Magnesium": 2.0,
+                "Ferrous": 2.0,
+                "Manganese": 2.0,
+                "Boron": 2.0,
+                "Calcium": 2.0,
+                "Sulphur": 32.0,
+                "Copper": 2.0,
+                "pH": 2.0,
+                "EC": 2.0,
+                "Sodium": 2.0,
+                "Free Lime": 2.0
+            },
+            "outputs": [
+                {
+                    "name": "Urea",
+                    "value": 91.42,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "DAP",
+                    "value": 198.62,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "MOP",
+                    "value": 116.36,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "SSP",
+                    "value": 349.82,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "Zinc Sulphate",
+                    "value": 5.47,
+                    "unit": "kg/ha"
+                }
+            ]
+        },
+        {
+            "timestamp": "2026-05-28T00:38:32.251442+00:00",
+            "model": "crop_yield",
+            "inputs": {
+                "Item": "Cassava",
+                "Year": 2026.0,
+                "average_rain_fall_mm_per_year": 3.0,
+                "pesticides_tonnes": 3.0,
+                "avg_temp": 3.0
+            },
+            "outputs": [
+                {
+                    "name": "Predicted Yield",
+                    "value": 147485.51,
+                    "unit": "hg/ha"
+                }
+            ]
+        },
+        {
+            "timestamp": "2026-05-28T00:38:42.184996+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "White Minimalist Profile LinkedIn Banner (3).png",
+                "image_mimetype": "image/png"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Corn (maize) - Cercospora leaf spot Gray leaf spot",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 57.38,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\chatbot\\uploads\\disease_images\\20260528_060842_bebd7877.png"
+        },
+        {
+            "timestamp": "2026-05-28T00:40:58.230187+00:00",
+            "model": "fertilizer_quantity",
+            "inputs": {
+                "N": 3.0,
+                "P": 3.0,
+                "K": 3.0,
+                "OC": 3.0,
+                "Zinc": 3.0,
+                "Magnesium": 3.0,
+                "Ferrous": 3.0,
+                "Manganese": 3.0,
+                "Boron": 3.0,
+                "Calcium": 3.0,
+                "Sulphur": 3.0,
+                "Copper": 3.0,
+                "pH": 3.0,
+                "EC": 3.0,
+                "Sodium": 3.0,
+                "Free Lime": 3.0
+            },
+            "outputs": [
+                {
+                    "name": "Urea",
+                    "value": 98.97,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "DAP",
+                    "value": 179.36,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "MOP",
+                    "value": 116.28,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "SSP",
+                    "value": 267.91,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "Zinc Sulphate",
+                    "value": 5.38,
+                    "unit": "kg/ha"
+                }
+            ]
+        },
+        {
+            "timestamp": "2026-05-28T00:41:10.141225+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "Image.png",
+                "image_mimetype": "image/png"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Corn (maize) - Cercospora leaf spot Gray leaf spot",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 57.39,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\chatbot\\uploads\\disease_images\\20260528_061110_30fc0fc4.png"
+        },
+        {
+            "timestamp": "2026-05-28T00:48:42.685829+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "images (1).jpg",
+                "image_mimetype": "image/jpeg"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Apple - Apple scab",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 54.6,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\chatbot\\uploads\\disease_images\\20260528_061842_91485e6e.jpg"
+        },
+        {
+            "timestamp": "2026-05-28T00:49:04.367776+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "images (2).jpg",
+                "image_mimetype": "image/jpeg"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Apple - Cedar apple rust",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 48.74,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\chatbot\\uploads\\disease_images\\20260528_061904_7d7ed404.jpg"
+        },
+        {
+            "timestamp": "2026-05-28T00:50:00.676833+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "scab.jpg",
+                "image_mimetype": "image/jpeg"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Apple - Apple scab",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 54.6,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\chatbot\\uploads\\disease_images\\20260528_062000_89592335.jpg"
+        },
+        {
+            "timestamp": "2026-05-28T00:50:48.997882+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "images (1).jpg",
+                "image_mimetype": "image/jpeg"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Tomato Septoria leaf spot",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 89.52,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\chatbot\\uploads\\disease_images\\20260528_062048_b2d6e70f.jpg"
+        },
+        {
+            "timestamp": "2026-05-28T01:54:38.110088+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "septoria.jpg",
+                "image_mimetype": "image/jpeg"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Tomato Septoria leaf spot",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 89.52,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\chatbot\\uploads\\disease_images\\20260528_072437_8a45603c.jpg"
+        },
+        {
+            "timestamp": "2026-05-28T03:50:22.830020+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "scab.jpg",
+                "image_mimetype": "image/jpeg"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Apple - Apple scab",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 54.6,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\chatbot\\uploads\\disease_images\\20260528_092020_4b345a65.jpg"
+        },
+        {
+            "timestamp": "2026-05-28T04:26:46.388986+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "scab.jpg",
+                "image_mimetype": "image/jpeg"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Apple - Apple scab",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 54.6,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\chatbot\\uploads\\disease_images\\20260528_095646_fbf82214.jpg"
+        },
+        {
+            "timestamp": "2026-05-28T04:37:52.073016+00:00",
+            "model": "crop_yield",
+            "inputs": {
+                "Item": "Cassava",
+                "Year": 2026.0,
+                "average_rain_fall_mm_per_year": 22.0,
+                "pesticides_tonnes": 22.0,
+                "avg_temp": 22.0
+            },
+            "outputs": [
+                {
+                    "name": "Predicted Yield",
+                    "value": 145200.48,
+                    "unit": "hg/ha"
+                }
+            ]
+        },
+        {
+            "timestamp": "2026-05-28T04:38:34.231236+00:00",
+            "model": "crop_yield",
+            "inputs": {
+                "Item": "Rice",
+                "Year": 2026.0,
+                "average_rain_fall_mm_per_year": 22.0,
+                "pesticides_tonnes": 22.0,
+                "avg_temp": 22.0
+            },
+            "outputs": [
+                {
+                    "name": "Predicted Yield",
+                    "value": 93336.86,
+                    "unit": "hg/ha"
+                }
+            ]
+        },
+        {
+            "timestamp": "2026-05-28T04:38:51.088211+00:00",
+            "model": "disease_detection",
+            "inputs": {
+                "image_filename": "scab.jpg",
+                "image_mimetype": "image/jpeg"
+            },
+            "outputs": [
+                {
+                    "name": "Prediction",
+                    "value": "Apple - Apple scab",
+                    "unit": ""
+                },
+                {
+                    "name": "Confidence",
+                    "value": 54.6,
+                    "unit": "%"
+                }
+            ],
+            "image_path": "backend\\chatbot\\uploads\\disease_images\\20260528_100851_4fda0a2b.jpg"
+        },
+        {
+            "timestamp": "2026-05-28T05:06:04.392249+00:00",
+            "model": "crop_yield",
+            "inputs": {
+                "Item": "Rice",
+                "Year": 2026.0,
+                "average_rain_fall_mm_per_year": 22.0,
+                "pesticides_tonnes": 22.0,
+                "avg_temp": 22.0
+            },
+            "outputs": [
+                {
+                    "name": "Predicted Yield",
+                    "value": 93336.86,
+                    "unit": "hg/ha"
+                }
+            ]
+        },
+        {
+            "timestamp": "2026-05-28T05:08:23.023554+00:00",
+            "model": "fertilizer_quantity",
+            "inputs": {
+                "N": 1.0,
+                "P": 1.0,
+                "K": 1.0,
+                "OC": 1.0,
+                "Zinc": 1.0,
+                "Magnesium": 1.0,
+                "Ferrous": 1.0,
+                "Manganese": 1.0,
+                "Boron": 1.0,
+                "Calcium": 1.0,
+                "Sulphur": 1.0,
+                "Copper": 1.0,
+                "pH": 1.0,
+                "EC": 1.0,
+                "Sodium": 1.0,
+                "Free Lime": 1.0
+            },
+            "outputs": [
+                {
+                    "name": "Urea",
+                    "value": 158.72,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "DAP",
+                    "value": 198.52,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "MOP",
+                    "value": 116.28,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "SSP",
+                    "value": 250.23,
+                    "unit": "kg/ha"
+                },
+                {
+                    "name": "Zinc Sulphate",
+                    "value": 24.42,
+                    "unit": "kg/ha"
+                }
+            ]
+        },
+        {
+            "timestamp": "2026-05-29T07:21:58.196083+00:00",
+            "model": "crop_yield",
+            "inputs": {
+                "Item": "Rice",
+                "Year": 2026.0,
+                "average_rain_fall_mm_per_year": 22.0,
+                "pesticides_tonnes": 22.0,
+                "avg_temp": 22.0
+            },
+            "outputs": [
+                {
+                    "name": "Predicted Yield",
+                    "value": 93336.86,
+                    "unit": "hg/ha"
+                }
+            ]
+        }
+    ]
 }

@@ -1677,7 +1677,6 @@ textarea:focus {
 
 .solution-model-tags span {
     max-width: 100%;
-    overflow: hidden;
     padding: 4px 9px;
     border: 1px solid rgba(34, 197, 94, 0.5);
     border-radius: 999px;
@@ -1685,8 +1684,8 @@ textarea:focus {
     color: #22c55e;
     font-size: 0.72rem;
     font-weight: 800;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.2;
+    white-space: normal;
     backdrop-filter: blur(8px);
 }
 
@@ -1705,20 +1704,13 @@ textarea:focus {
 .solution-ongoing {
     display: grid;
     min-height: 142px;
-    gap: 8px;
     place-items: center;
     color: #ffd700;
-    font-size: 1.08rem;
+    font-size: 1.34rem;
     font-weight: 900;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
     text-align: center;
-}
-
-.solution-ongoing small {
-    color: #ffd700;
-    font-size: 0.82rem;
-    font-weight: 800;
-    letter-spacing: 0;
+    text-transform: uppercase;
 }
 
 .solution-io-grid {
@@ -1757,14 +1749,13 @@ textarea:focus {
 
 .solution-tags span {
     max-width: 100%;
-    overflow: hidden;
     padding: 3px 7px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: rgba(255, 255, 255, 0.04);
     color: #9ca3af;
     font-size: 0.72rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.25;
+    white-space: normal;
 }
 
 .solution-card-footer {
@@ -1988,12 +1979,18 @@ textarea:focus {
     display: flex;
 }
 
+.fertilizer-loading.is-visible {
+    align-items: center;
+    justify-content: center;
+}
+
 .fertilizer-loading {
+    flex: 1;
+    flex-direction: column;
     min-height: 0;
     height: 100%;
-    place-items: center;
-    align-content: center;
     gap: 14px;
+    text-align: center;
 }
 
 .fertilizer-loading span {
@@ -2036,31 +2033,29 @@ textarea:focus {
 
 .fertilizer-output-card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     gap: 10px;
     min-width: 0;
-    min-height: 46px;
+    min-height: 58px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.05);
-    padding: 0 12px;
+    padding: 10px 12px;
 }
 
 .fertilizer-output-card strong {
     color: #fff;
     font-size: 0.82rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.25;
+    white-space: normal;
 }
 
 .fertilizer-output-card span {
     color: #22c55e;
     font-size: 0.92rem;
     font-weight: 900;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.25;
+    white-space: normal;
 }
 
 .fertilizer-back-btn {
@@ -2079,6 +2074,33 @@ textarea:focus {
 
 .model-action-row .fertilizer-predict-btn {
     margin-top: 0;
+}
+
+#disease-change-image-btn,
+.model-action-row .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 36px;
+    min-width: 132px;
+    border-color: rgba(34, 197, 94, 0.82);
+    border-radius: 999px !important;
+    background: rgba(34, 197, 94, 0.08);
+    color: #e5e7eb;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 18px;
+    padding: 8px 16px;
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.12);
+}
+
+#disease-change-image-btn:hover,
+.model-action-row .btn-outline:hover {
+    border-color: rgba(34, 197, 94, 0.95);
+    background: rgba(34, 197, 94, 0.14);
+    color: #fff;
+    transform: translateY(-1px);
 }
 
 .image-upload-box {

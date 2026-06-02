@@ -1,1 +1,157 @@
-{}
+{
+    "location": {
+        "country": "India",
+        "state": "Maharashtra",
+        "district": "Pune",
+        "taluka": "Baramati",
+        "city": "Baramati",
+        "address": "Near Bus Stop",
+        "center": {
+            "lat": 18.214798851897882,
+            "lng": 74.4245731830597
+        }
+    },
+    "area": {
+        "square_meters": 274857.07,
+        "hectares": 27.49,
+        "acres": 67.92
+    },
+    "geojson": {
+        "type": "Feature",
+        "properties": {},
+        "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+                [
+                    [
+                        74.421623,
+                        18.217469
+                    ],
+                    [
+                        74.425678,
+                        18.217061
+                    ],
+                    [
+                        74.428167,
+                        18.216144
+                    ],
+                    [
+                        74.427052,
+                        18.212129
+                    ],
+                    [
+                        74.424477,
+                        18.21325
+                    ],
+                    [
+                        74.424627,
+                        18.213719
+                    ],
+                    [
+                        74.420979,
+                        18.214778
+                    ],
+                    [
+                        74.421237,
+                        18.21594
+                    ],
+                    [
+                        74.421623,
+                        18.217469
+                    ]
+                ]
+            ]
+        }
+    },
+    "crops": [
+        "Wheat",
+        "Bajra",
+        "Jowar"
+    ],
+    "crop_details": [
+        {
+            "name": "Wheat",
+            "size_acres": "5",
+            "planting_time": "2026-01",
+            "status": "Healthy"
+        },
+        {
+            "name": "Bajra",
+            "size_acres": "16",
+            "planting_time": "2026-02",
+            "status": "Diseased"
+        },
+        {
+            "name": "Jowar",
+            "size_acres": "6",
+            "planting_time": "2026-02",
+            "status": "Healthy"
+        }
+    ],
+    "resources": {
+        "machines": [
+            "Tractor",
+            "Harvester",
+            "Rotavators"
+        ],
+        "fertilizers": [
+            "Urea (Nitrogen)",
+            "DAP (Di-ammonium Phosphate)",
+            "MOP (Muriate of Potash)"
+        ]
+    },
+    "others": {
+        "problems": [
+            "Water Shortage"
+        ],
+        "notes": "Animals generally roam the farm without harming anything."
+    },
+    "satellite_analysis_ndti": {
+        "index": "NDTI",
+        "image_file": "satellite/images/ndti_map.jpg",
+        "date_window": {
+            "start": "2026-01-29",
+            "end": "2026-05-29"
+        },
+        "ai_thought": "The field is dominated by moderate tillage, with limited areas of heavy residue. This uniform cover presents a moderate erosion risk. Transitioning to no-till practices across the entire field will improve moisture retention and significantly reduce soil loss."
+    },
+    "ai_thoughts": {
+        "msavi2": {
+            "index": "MSAVI2",
+            "text": "Establishment is highly inconsistent with large sections of sparse emergence. Ground truth the prominent brown bare patches to determine if soil moisture or crusting caused failure. Replant these areas immediately if seed decay is confirmed, or monitor for delayed germination if conditions remain optimal.",
+            "updated_at": "2026-05-29T01:53:04"
+        },
+        "ndmi": {
+            "index": "NDMI",
+            "text": "The field is experiencing severe moisture stress, with the vast majority showing bare soil or critical water deficiency. Initiate immediate irrigation across the entire plot to prevent further crop failure. Focus on uniform water distribution to address these widespread dry zones.",
+            "updated_at": "2026-05-29T01:53:05"
+        },
+        "ndvi": {
+            "index": "NDVI",
+            "text": "The field exhibits extensive bare soil or severe crop failure across most of the area. Significant vigor is restricted to only a few localized pockets. Please conduct an immediate ground inspection of the brown zones to determine if this is due to germination failure or soil moisture stress.",
+            "updated_at": "2026-05-29T01:53:06"
+        },
+        "ndre": {
+            "index": "NDRE",
+            "text": "The field shows widespread, severe nitrogen deficiency across almost the entire area. You must implement an immediate variable-rate nitrogen application. Conduct soil and tissue testing to confirm nutrient levels before proceeding with a broad-spectrum fertilizer treatment to address the significant chlorophyll deficit.",
+            "updated_at": "2026-05-29T01:53:06"
+        },
+        "ndti": {
+            "index": "NDTI",
+            "text": "The field is dominated by moderate tillage, with limited areas of heavy residue. This uniform cover presents a moderate erosion risk. Transitioning to no-till practices across the entire field will improve moisture retention and significantly reduce soil loss.",
+            "updated_at": "2026-05-29T01:53:09"
+        }
+    },
+    "satellite_analysis_msavi2": {
+        "ai_thought": "Establishment is highly inconsistent with large sections of sparse emergence. Ground truth the prominent brown bare patches to determine if soil moisture or crusting caused failure. Replant these areas immediately if seed decay is confirmed, or monitor for delayed germination if conditions remain optimal."
+    },
+    "satellite_analysis": {
+        "ai_thought": "The field is experiencing severe moisture stress, with the vast majority showing bare soil or critical water deficiency. Initiate immediate irrigation across the entire plot to prevent further crop failure. Focus on uniform water distribution to address these widespread dry zones."
+    },
+    "satellite_analysis_ndvi": {
+        "ai_thought": "The field exhibits extensive bare soil or severe crop failure across most of the area. Significant vigor is restricted to only a few localized pockets. Please conduct an immediate ground inspection of the brown zones to determine if this is due to germination failure or soil moisture stress."
+    },
+    "satellite_analysis_ndre": {
+        "ai_thought": "The field shows widespread, severe nitrogen deficiency across almost the entire area. You must implement an immediate variable-rate nitrogen application. Conduct soil and tissue testing to confirm nutrient levels before proceeding with a broad-spectrum fertilizer treatment to address the significant chlorophyll deficit."
+    }
+}
