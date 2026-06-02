@@ -123,8 +123,8 @@
         },
         "ndmi": {
             "index": "NDMI",
-            "text": "The field is experiencing severe moisture stress, with the vast majority showing bare soil or critical water deficiency. Initiate immediate irrigation across the entire plot to prevent further crop failure. Focus on uniform water distribution to address these widespread dry zones.",
-            "updated_at": "2026-05-29T01:53:05"
+            "text": "The field is severely moisture-stressed, with the majority showing red and orange levels indicating extreme dryness or bare soil. Immediate irrigation is required across the entire area to prevent crop failure. Focus resources on the most depleted red zones first to restore soil moisture levels.",
+            "updated_at": "2026-06-03T00:56:09"
         },
         "ndvi": {
             "index": "NDVI",
@@ -146,7 +146,13 @@
         "ai_thought": "Establishment is highly inconsistent with large sections of sparse emergence. Ground truth the prominent brown bare patches to determine if soil moisture or crusting caused failure. Replant these areas immediately if seed decay is confirmed, or monitor for delayed germination if conditions remain optimal."
     },
     "satellite_analysis": {
-        "ai_thought": "The field is experiencing severe moisture stress, with the vast majority showing bare soil or critical water deficiency. Initiate immediate irrigation across the entire plot to prevent further crop failure. Focus on uniform water distribution to address these widespread dry zones."
+        "index": "NDMI",
+        "image_file": "satellite/images/ndmi_map.jpg",
+        "date_window": {
+            "start": "2026-02-03",
+            "end": "2026-06-03"
+        },
+        "ai_thought": "The field is severely moisture-stressed, with the majority showing red and orange levels indicating extreme dryness or bare soil. Immediate irrigation is required across the entire area to prevent crop failure. Focus resources on the most depleted red zones first to restore soil moisture levels."
     },
     "satellite_analysis_ndvi": {
         "ai_thought": "The field exhibits extensive bare soil or severe crop failure across most of the area. Significant vigor is restricted to only a few localized pockets. Please conduct an immediate ground inspection of the brown zones to determine if this is due to germination failure or soil moisture stress."

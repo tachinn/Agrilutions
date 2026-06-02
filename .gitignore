@@ -18,11 +18,7 @@ gee-key.json
 te.py
 
 # Large trained model artifacts
-backend/models/**/*.pkl
-backend/models/**/*.pth
-backend/models/**/*.pt
-backend/models/**/*.joblib
-backend/models/**/*.onnx
+backend/models/**
 
 # Training datasets and generated training artifacts
 training/**/*.csv
@@ -42,16 +38,9 @@ training/**/dataset/**
 # Runtime uploads and knowledge files generated locally
 backend/chatbot/uploads/**
 backend/chatbot/rag/files/**
-!backend/chatbot/uploads/
-!backend/chatbot/uploads/chat_images/
-!backend/chatbot/uploads/disease_images/
-!backend/chatbot/uploads/chat_images/.gitkeep
-!backend/chatbot/uploads/disease_images/.gitkeep
-!backend/chatbot/rag/files/.gitkeep
 
 # Generated satellite outputs
 backend/satellite/images/**
-!backend/satellite/images/.gitkeep
 
 # Caches
 **/__pycache__/

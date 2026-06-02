@@ -1,109 +1,90 @@
 # Agrilutions
 
-Agrilutions is an intelligent farm management web application built with Flask, HTML/CSS/JavaScript, Leaflet maps, Google Earth Engine satellite processing, Gemini-powered AI assistance, PDF RAG, and machine-learning models for farm decision support.
+Agrilutions is an intelligent farm-management web application for mapping a farm, viewing satellite-based field insights, running crop decision-support models, and chatting with an AI assistant that understands the saved farm context.
+
+The app is built as a Flask project with a plain HTML/CSS/JavaScript frontend, Leaflet maps, Google Earth Engine satellite scripts, Gemini-powered AI responses, PDF-based RAG, and local machine-learning model inference.
 
 ## Features
 
-- Single-page farm onboarding with location, mapped boundary, crops, resources, fertilizers, problems, and notes.
-- My Farm dashboard with saved farm boundary, satellite analysis maps, legends, and AI thoughts.
-- Satellite layers for NDMI, NDVI, NDRE, MSAVI2, and NDTI.
-- Ask AI chatbot with farm context, chat history, recent model usage, uploaded images, and PDF RAG context.
-- Solutions page with Fertilizer Quantity Predictor, Yield Predictor, and Disease Detector workflows.
-- Local JSON-based prototype persistence.
+- Farm onboarding with address details, mapped boundary, crop details, machines, fertilizers, problems, and notes.
+- My Farm dashboard with saved farm summary, Leaflet boundary preview, satellite analysis layers, legends, and AI thoughts.
+- Satellite map refresh for NDMI, NDVI, NDRE, MSAVI2, and NDTI.
+- Ask AI chat using farm profile, satellite context, chat history, recent model usage, uploaded images, and PDF knowledge-base excerpts.
+- Solutions page with fertilizer quantity prediction, crop yield prediction, and plant disease detection.
+- Local JSON persistence for prototype/demo use.
+
+## Tech Stack
+
+- Backend: Flask
+- Frontend: HTML, CSS, JavaScript, Tailwind CDN, Font Awesome, Leaflet
+- Satellite processing: Google Earth Engine
+- AI assistant: Google Gemini
+- PDF RAG: LangChain loaders/splitters, PyPDF, TF-IDF retrieval
+- ML inference: joblib, scikit-learn, XGBoost, PyTorch, torchvision
 
 ## Project Structure
 
 ```text
 backend/
   app.py
-  farm_data.json                  # starter farm data JSON, commit empty and refill locally
+  farm_data.json
   chatbot/
+    chat_history.json
+    model_usage.json
+    user_context.json
     rag/
       pdf_rag.py
-      files/                      # local RAG PDFs, ignored by Git
-    uploads/                      # local uploaded images, ignored by Git
-    chat_history.json             # starter chat history JSON, commit empty and refill locally
-    model_usage.json              # starter model usage JSON, commit empty and refill locally
-    user_context.json             # starter user context JSON, commit empty and refill locally
+      files/
+    uploads/
+      chat_images/
+      disease_images/
   models/
-    fertilizer_quantity/          # model files ignored by Git
-    crop_yield/                   # model files ignored by Git
-    disease_detection/            # model files ignored by Git
+    fertilizer_quantity/
+    crop_yield/
+    disease_detection/
   satellite/
+    env_config.py
+    generate_ai_thoughts.py
     generate_ndmi_map.py
     generate_ndvi_map.py
     generate_ndre_map.py
     generate_msavi2_map.py
     generate_ndti_map.py
-    generate_ai_thoughts.py
-    env_config.py
-    images/                       # generated maps, ignored by Git
+    images/
+
 frontend/
   templates/
+    index.html
+    onboarding.html
+    farm.html
+    assistant.html
+    solutions.html
   static/
+    css/main.css
+    js/main.js
+
 training/
-  fertilizer_quantity/            # notebooks can be committed, datasets are ignored
-  crop_yield/                     # notebooks can be committed, datasets are ignored
-  disease_detection/              # notebooks can be committed, datasets are ignored
+  fertilizer_quantity/
+  crop_yield/
+  disease_detection/
 ```
 
-## Large Files Not Included
+## Setup
 
-Trained model files are intentionally ignored because GitHub rejects very large files and large binaries make the repository difficult to clone.
+Create and activate a Python environment:
 
-Download the trained model artifacts separately and place them here:
-
-```text
-backend/models/fertilizer_quantity/
-  xgboost.pkl
-  scaler.pkl
-
-backend/models/crop_yield/
-  bagging_regressor.pkl
-  model_columns.pkl
-  scaler.pkl
-
-backend/models/disease_detection/
-  plant_disease_model.pth
-  class_names.pth
+```bash
+python -m venv .venv
+.venv\Scripts\activate
 ```
 
-Recommended hosting options for model files:
+Install dependencies:
 
-- Google Drive
-- Hugging Face Hub
-- Kaggle Dataset
-- OneDrive
-- GitHub Releases, only for files that fit GitHub limits
-
-## Local Runtime Files
-
-The following JSON files are committed as empty starter files so the app has valid JSON on a fresh clone:
-
-```text
-backend/farm_data.json
-backend/chatbot/chat_history.json
-backend/chatbot/model_usage.json
-backend/chatbot/user_context.json
+```bash
+pip install -r requirements.txt
 ```
 
-The following folders are generated locally and are ignored by Git:
-
-```text
-backend/chatbot/uploads/
-backend/chatbot/rag/files/
-backend/satellite/images/
-```
-
-Add PDFs for RAG into:
-
-```text
-backend/chatbot/rag/files/
-```
-
-## Environment Variables
-
-Create a `.env` file in the project root. Do not commit it.
+Create a `.env` file in the project root:
 
 ```env
 GEMINI_API_KEY=
@@ -122,40 +103,73 @@ GEE_CLIENT_X509_CERT_URL=
 GEE_UNIVERSE_DOMAIN=
 ```
 
-`backend/satellite/env_config.py` reads these values for Google Earth Engine and Gemini integrations.
-
-## Setup
-
-1. Create and activate a Python environment.
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-```
-
-2. Install dependencies.
-
-```bash
-pip install -r requirements.txt
-```
-
-3. Add your `.env` file.
-
-4. Add model files into `backend/models/...`.
-
-5. Run the Flask app.
+Run the app:
 
 ```bash
 python backend/app.py
 ```
 
-6. Open the app.
+Open:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## Main Routes
+## Model Artifacts
+
+Large model files are intentionally ignored by Git. Place the trained artifacts in these folders before using the Solutions page models:
+
+```text
+backend/models/fertilizer_quantity/
+  xgboost.pkl
+  scaler.pkl
+
+backend/models/crop_yield/
+  bagging_regressor.pkl
+  model_columns.pkl
+  scaler.pkl
+
+backend/models/disease_detection/
+  plant_disease_model.pth
+  class_names.pth
+```
+
+Suggested hosting options for sharing model files:
+
+- Google Drive
+- Hugging Face Hub
+- Kaggle Dataset
+- OneDrive
+- GitHub Releases, if the files fit GitHub limits
+
+## Runtime Data
+
+These JSON files store local prototype state:
+
+```text
+backend/farm_data.json
+backend/chatbot/chat_history.json
+backend/chatbot/model_usage.json
+backend/chatbot/user_context.json
+```
+
+These directories are runtime/generated areas and should stay out of Git:
+
+```text
+backend/chatbot/uploads/
+backend/chatbot/rag/files/
+backend/satellite/images/
+```
+
+Add PDF knowledge-base files for Ask AI RAG here:
+
+```text
+backend/chatbot/rag/files/
+```
+
+The PDF index is rebuilt automatically when PDFs are added, removed, or changed.
+
+## Main Pages
 
 ```text
 /                  Landing page
@@ -165,7 +179,7 @@ http://127.0.0.1:5000
 /solutions         ML model workflows
 ```
 
-## Key API Routes
+## API Routes
 
 ```text
 GET    /api/status
@@ -174,42 +188,45 @@ POST   /api/farm-profile
 POST   /api/assistant-chat
 GET    /api/assistant-history
 DELETE /api/assistant-history
+GET    /api/chat-image/<filename>
 POST   /api/refresh-map/<map_type>
 GET    /analysis-image/<map_type>
 POST   /api/predict-fertilizer-quantity
 GET    /api/yield-options
 POST   /api/predict-yield
 POST   /api/predict-disease
+POST   /api/logout
 ```
 
-## PDF RAG
-
-PDF RAG is implemented in:
+Supported satellite map types:
 
 ```text
-backend/chatbot/rag/pdf_rag.py
+ndmi
+ndvi
+ndre
+msavi2
+ndti
 ```
 
-Place knowledge-base PDFs in:
+## Development Notes
 
-```text
-backend/chatbot/rag/files/
-```
+- Do not commit `.env` or any service-account JSON.
+- Do not commit trained model binaries, generated satellite images, uploaded images, RAG PDFs, or training datasets.
+- Keep runtime JSON files small and safe before publishing the repository.
+- The frontend is served by Flask from `frontend/templates` and `frontend/static`.
+- The satellite scripts read farm geometry from `backend/farm_data.json` and write generated map metadata back into the same file.
 
-The index rebuilds automatically when PDFs are added, removed, or modified. Ask AI retrieves relevant PDF chunks and adds them to the Gemini prompt.
-
-## Notes for GitHub Upload
-
-Before pushing:
-
-- Make sure `.env` is not tracked.
-- Make sure model binaries are not tracked.
-- Make sure training datasets, local uploaded files, RAG PDFs, and generated satellite images are not tracked.
-- Keep the JSON files committed only as empty starter data, then refill them locally after cloning or running the app.
-- Add download links for model files in this README before sharing the repository.
-
-Useful check:
+Useful checks:
 
 ```bash
 git status --short
+python -m py_compile backend/app.py
+node --check frontend/static/js/main.js
 ```
+
+## Troubleshooting
+
+- If a model endpoint reports missing files, confirm the required `.pkl` or `.pth` artifacts are present in `backend/models/...`.
+- If Ask AI fails, confirm `GEMINI_API_KEY` is set and `google-generativeai` is installed in the active environment.
+- If satellite refresh fails, confirm the farm boundary exists in `backend/farm_data.json` and all Google Earth Engine environment variables are set.
+- If the app starts but static files do not load, run it from the project root with `python backend/app.py`.

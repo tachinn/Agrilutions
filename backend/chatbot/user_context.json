@@ -1,6 +1,6 @@
 {
     "schema": "agrilutions_user_farm_context_v1",
-    "updated_at": "2026-06-02T17:00:00.580056+00:00",
+    "updated_at": "2026-06-02T19:27:57.894701+00:00",
     "farm": {
         "location": {
             "country": "India",
@@ -117,9 +117,12 @@
                 "type": "ndmi",
                 "index": "NDMI",
                 "image_file": "satellite/images/ndmi_map.jpg",
-                "date_window": {},
-                "ai_thought": "The field is experiencing severe moisture stress, with the vast majority showing bare soil or critical water deficiency. Initiate immediate irrigation across the entire plot to prevent further crop failure. Focus on uniform water distribution to address these widespread dry zones.",
-                "updated_at": "2026-05-29T01:53:05"
+                "date_window": {
+                    "start": "2026-02-03",
+                    "end": "2026-06-03"
+                },
+                "ai_thought": "The field is severely moisture-stressed, with the majority showing red and orange levels indicating extreme dryness or bare soil. Immediate irrigation is required across the entire area to prevent crop failure. Focus resources on the most depleted red zones first to restore soil moisture levels.",
+                "updated_at": "2026-06-03T00:56:09"
             },
             {
                 "type": "ndvi",
@@ -165,8 +168,8 @@
             },
             "ndmi": {
                 "index": "NDMI",
-                "text": "The field is experiencing severe moisture stress, with the vast majority showing bare soil or critical water deficiency. Initiate immediate irrigation across the entire plot to prevent further crop failure. Focus on uniform water distribution to address these widespread dry zones.",
-                "updated_at": "2026-05-29T01:53:05"
+                "text": "The field is severely moisture-stressed, with the majority showing red and orange levels indicating extreme dryness or bare soil. Immediate irrigation is required across the entire area to prevent crop failure. Focus resources on the most depleted red zones first to restore soil moisture levels.",
+                "updated_at": "2026-06-03T00:56:09"
             },
             "ndvi": {
                 "index": "NDVI",
