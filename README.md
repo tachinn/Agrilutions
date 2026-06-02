@@ -4,6 +4,24 @@ Agrilutions is an intelligent farm-management web application for mapping a farm
 
 The app is built as a Flask project with a plain HTML/CSS/JavaScript frontend, Leaflet maps, Google Earth Engine satellite scripts, Gemini-powered AI responses, PDF-based RAG, and local machine-learning model inference.
 
+## Website
+<img width="1919" height="1088" alt="landing" src="https://github.com/user-attachments/assets/a94022c2-45d0-4d4c-8378-26fc70e734b1" />
+<img width="1919" height="1090" alt="inp1" src="https://github.com/user-attachments/assets/83f27a8d-e03e-459b-af3d-880a944f8bc6" />
+<img width="1919" height="1087" alt="inp2" src="https://github.com/user-attachments/assets/d06b3f8d-e248-481a-aa17-51d157900544" />
+<img width="1919" height="1087" alt="inp22" src="https://github.com/user-attachments/assets/d396201e-9815-48b6-bcda-6a0a5c6076e2" />
+<img width="1919" height="1087" alt="inp3" src="https://github.com/user-attachments/assets/96141d24-4256-4c10-aa2c-d4b0699ef40e" />
+<img width="1917" height="1088" alt="dash1" src="https://github.com/user-attachments/assets/99d81f82-7443-4920-b2fc-32fc502be965" />
+<img width="1919" height="1090" alt="dash2" src="https://github.com/user-attachments/assets/4ac10b16-96b1-427b-b2b0-891c3a53b69f" />
+<img width="1919" height="1089" alt="dash3" src="https://github.com/user-attachments/assets/2aea304a-91de-4940-94e8-c986b743f394" />
+<img width="1919" height="1087" alt="dash4" src="https://github.com/user-attachments/assets/2e15d0fb-13a7-4d5e-a089-8299e327b882" />
+<img width="1919" height="1086" alt="dash5" src="https://github.com/user-attachments/assets/1145e9a6-4ff1-4dd2-b54e-5dd6abaac81d" />
+<img width="1919" height="1087" alt="dash6" src="https://github.com/user-attachments/assets/53a701d4-91af-499d-9347-52c0f2eb404e" />
+<img width="1919" height="1090" alt="chat1" src="https://github.com/user-attachments/assets/c7f4de47-147a-4578-b1e7-b09bca5b6971" />
+<img width="1919" height="1088" alt="mic1" src="https://github.com/user-attachments/assets/94d53c03-5e62-441c-ba2e-bb1d214abc81" />
+<img width="1919" height="1088" alt="mic2" src="https://github.com/user-attachments/assets/a7ef62f2-c269-48ba-90a0-652cbd4cae85" />
+<img width="1919" height="1086" alt="mic3" src="https://github.com/user-attachments/assets/87b375ee-aa7c-4d1f-b636-c7bd427e5373" />
+
+
 ## Features
 
 - Farm onboarding with address details, mapped boundary, crop details, machines, fertilizers, problems, and notes.
